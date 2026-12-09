@@ -1,21 +1,20 @@
-
-# AI Text Summarizer
+# DocuMind – AI Document Summarizer
 
 ## About the Project
-AI Text Summarizer is a Python-based application that uses Google's Gemini API to summarize text files into three simple and meaningful bullet points.
+DocuMind (formerly AI Text Summarizer) is a Python-based CLI assistant that uses Google's Gemini API to split multi-section text documents into sections, generate cohesive summaries, extract key points, build revision quizzes, and answer follow-up questions.
 
 ## Features
-- Reads .txt files.
-- Generates AI-powered summaries.
-- Summarizes content into 3 bullet points.
-- Handles invalid file paths.
-- Handles API and network errors.
-- Supports multiple text files.
+- Reads `.txt` files and splits documents by headings and blank-line paragraphs.
+- Generates two-pass cohesive summaries (section-by-section summarization combined into a final summary).
+- Extracts 5–8 essential bulleted key points from the document summary.
+- Generates 3–5 revision quiz questions with answers based on the document.
+- Supports interactive follow-up Q&A using the document summary as context.
+- Handles invalid file paths, empty files, and API/network errors.
 
 ## Technologies Used
 - Python
 - Google Gemini API
-- Google Gen AI SDK
+- Google Gen AI SDK (`google-genai`)
 - Python-dotenv
 - VS Code
 
@@ -23,6 +22,10 @@ AI Text Summarizer is a Python-based application that uses Google's Gemini API t
 
 AI-Text-Summarizer/
 - main.py
+- document.py
+- prompts.py
+- conversation.py
+- requirements.txt
 - .env
 - .gitignore
 - README.md
@@ -32,14 +35,16 @@ AI-Text-Summarizer/
 
 ## Installation
 
-1. Clone the repository.
+1. Clone the repository:
+   git clone https://github.com/elurukhyathisree/AI-Text-Summarizer.git
+   cd AI-Text-Summarizer
 2. Create a virtual environment:
    py -m venv venv
 3. Activate the environment:
    venv\Scripts\activate
 4. Install dependencies:
-   pip install google-genai python-dotenv
-5. Create a .env file and add your API key:
+   pip install -r requirements.txt
+5. Create a `.env` file and add your API key:
 
    GEMINI_API_KEY=your_api_key
 
@@ -48,11 +53,11 @@ AI-Text-Summarizer/
    python main.py
 
 ## How to Use
-1. Run the Python application.
-2. Enter the path of a .txt file.
-3. Wait for Gemini AI to generate the summary.
-4. View the summary in three bullet points.
-5. Type quit to exit.
+1. Run the Python application (`python main.py`).
+2. Enter the path of a `.txt` file (such as `sample.txt`, `education.txt`, or `technology.txt`).
+3. View the generated **Summary**, **Key Points**, and **Quiz Questions**.
+4. Ask follow-up questions about the document in the interactive chat, or type `exit` to finish with the current document.
+5. Type `quit` to exit the application.
 
 ## Author
 Khyathi Sree

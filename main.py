@@ -1,56 +1,21 @@
 
-import os
-from dotenv import load_dotenv
-from google import genai
+from document import (
+    split_sections,
+    summarize_document,
+    generate_key_points,
+    quiz_me
+)
 
-# Load API key from .env file
-load_dotenv()
-
-API_KEY = os.getenv("GEMINI_API_KEY")
-
-# Check API key
-if not API_KEY:
-    raise ValueError("API key not found. Please check your .env file.")
-
-# Connect to Gemini
-client = genai.Client(api_key=API_KEY)
-
-
-# Function to summarize text
-def summarize(text):
-    prompt = f"""
-    Summarize the following text in exactly 3 bullet points.
-    Keep the summary simple, clear and meaningful.
-
-    Text:
-    {text}
-    """
-
-    response = client.models.generate_content(
-        model="gemini-3.8-flash",
-        contents=prompt
-    )
-
-    return response.text
-
-
-# Function to handle errors
-def safe_summarize(text):
-    try:
-        return summarize(text)
-
-    except Exception as error:
-        print("\nSorry! Something went wrong.")
-        print("Error:", error)
-        return None
+from conversation import Conversation
 
 
 # Main application
 def main():
 
-    print("\n================================")
-    print("       AI TEXT SUMMARIZER")
-    print("================================")
+    print("\n========================================")
+    print("          DOCUMIND AI")
+    print("       AI DOCUMENT SUMMARIZER")
+    print("========================================")
 
     while True:
 
@@ -59,7 +24,7 @@ def main():
         ).strip().strip('"')
 
         if file_path.lower() == "quit":
-            print("\nThank you for using AI Text Summarizer!")
+            print("\nThank you for using DocuMind AI!")
             break
 
         if not file_path.lower().endswith(".txt"):
@@ -67,7 +32,7 @@ def main():
             continue
 
         try:
-            # Read text file
+            # Read document
             with open(file_path, "r", encoding="utf-8") as file:
                 text = file.read()
 
@@ -75,24 +40,67 @@ def main():
                 print("The file is empty!")
                 continue
 
+            # STEP 2: Split document
+            print("\nSplitting document into sections...")
+
+            sections = split_sections(text)
+
+            # STEP 3: Generate summary
             print("\nGenerating summary... Please wait.")
 
-            # Generate summary
-            summary = safe_summarize(text)
+            summary = summarize_document(sections)
 
-            if summary:
-                print("\n========== SUMMARY ==========")
-                print(summary)
-                print("=============================")
+            print("\n========== DOCUMENT SUMMARY ==========")
+            print(summary)
+
+            # STEP 4: Extract key points
+            print("\nGenerating important key points...")
+
+            points = generate_key_points(summary)
+
+            print("\n========== KEY POINTS ==========")
+            print(points)
+
+            # STEP 5: Generate quiz
+            print("\nGenerating quiz questions...")
+
+            quiz = quiz_me(text)
+
+            print("\n========== QUIZ QUESTIONS ==========")
+            print(quiz)
+
+            # STEP 6: Interactive conversation
+            chat = Conversation(text)
+
+            print("\n========== DOCUMIND CHAT ==========")
+            print("You can now ask questions about your document.")
+            print("Type 'exit' to stop chatting.")
+
+            while True:
+
+                question = input("\nYou: ").strip()
+
+                if question.lower() == "exit":
+                    print("\nChat ended!")
+                    break
+
+                if not question:
+                    print("Please enter a question.")
+                    continue
+
+                answer = chat.ask(question)
+
+                print("\nDocuMind:", answer)
 
         except FileNotFoundError:
             print("\nFile not found! Check the file path.")
 
         except PermissionError:
-            print("\nPermission denied! Check the file access.")
+            print("\nPermission denied! Check file access.")
 
         except Exception as error:
-            print("\nUnexpected error:", error)
+            print("\nSorry! Something went wrong.")
+            print("Error:", error)
 
 
 # Run application
