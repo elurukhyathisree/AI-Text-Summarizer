@@ -1,0 +1,34 @@
+[
+  {
+    "question": "On what dates was the HUMAN x AI - The Intelligence Challenge held?",
+    "expected_keyword": "13th and 14th October 2026"
+  },
+  {
+    "question": "How many total students participated in HUMAN x AI - The Intelligence Challenge?",
+    "expected_keyword": "62"
+  },
+  {
+    "question": "Which club organized the HUMAN x AI event under the Department of AI & ML?",
+    "expected_keyword": "Microsoft Campus Club"
+  },
+  {
+    "question": "Who were the two guest speakers and technical evaluators?",
+    "expected_keyword": "Bharath Reddy"
+  },
+  {
+    "question": "What was the title of the Microsoft Feature Session on Day 1?",
+    "expected_keyword": "From AI User to AI Builder"
+  },
+  {
+    "question": "Where was HUMAN x AI - The Intelligence Challenge hosted?",
+    "expected_keyword": "SOE 2"
+  },
+  {
+    "question": "What areas did participants suggest improving in their feedback?",
+    "expected_keyword": "sound quality"
+  },
+  {
+    "question": "Which team won first place by name in the final showdown?",
+    "expected_keyword": "cannot answer"
+  }
+]
